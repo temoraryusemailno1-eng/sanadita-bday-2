@@ -1,0 +1,24 @@
+Put your files in this folder with exactly these names.
+Missing files are fine while testing: that page shows a friendly placeholder and the app carries on.
+
+VIDEOS (mp4, play full screen, cropped to fill the phone)
+  video1.mp4   the dream video (own sound)
+  video2.mp4   Radha Krishna wish video (own sound)
+  video3.mp4 ... video6.mp4   edited memory videos for the "Moments we lived" page
+
+MUSIC (mp3). One per page, in this order:
+  music1.mp3   countdown page
+  music2.mp3   photo tree
+  music3.mp3   Radha Krishna gate
+  music4.mp3   tiny creatures
+  music5.mp3   blessings
+  music6.mp3   butterfly garden
+  music7.mp3   letter
+  music8.mp3   cake
+  music9.mp3   final page
+  music10.mp3  reasons cards   (optional)
+  music11.mp3  quiz            (optional)
+If a music file is missing, the song from the page before simply keeps playing.
+
+PHOTOS (jpg, about 1200 px wide)   photo1.jpg, photo2.jpg ... in the order they should appear
+VOICE (optional)   voice.mp3   your own voice message, shown as a button on the letter page

@@ -1,0 +1,203 @@
+/* =====================================================================
+   THEME KIT · animations.css   —  every animation used on the site
+   ---------------------------------------------------------------------
+   Two kinds of things live here:
+     A) Utility classes you can drop on any element:   .a-float  .a-pop …
+     B) The behaviour of components defined in theme.css
+        (card border, buttons, screens, polaroid stack, equalizer …).
+
+   INDEX
+     1  Ambient / looping   floaty · bob · wiggle · heartbeat · glow · flame · nudge · eq
+     2  One-shot feedback   pop · shake · solved · ripple
+     3  Entrances           pagein · pageback · lineup (stagger) · optin · qout
+     4  Background          aurora drift
+     5  Glass card          rotating border (spin) · 3-D tilt hooks
+     6  Buttons             shine sweep · hover lift · press · ripple
+     7  Screen transitions  fade + rise + blur  ·  "melt" exit
+     8  Polaroid stack      spring slide driven by CSS variables
+     9  Component states    pin dot · quiz option · progress dot · music bars
+    10  Reduced motion
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1 · AMBIENT / LOOPING
+   --------------------------------------------------------------------- */
+@keyframes floaty    { 50% { transform: translateY(-.25rem) rotate(-2deg); } }
+@keyframes bob       { 0%,100% { translate: 0 0; } 50% { translate: 0 -.6rem; } }       /* uses `translate`, so it stacks with transform */
+@keyframes giftbob   { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-.25rem) rotate(-6deg); } 75% { transform: translateY(-.25rem) rotate(6deg); } }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+@keyframes flame     { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.08, .94) rotate(3deg); } }
+@keyframes nudge     { 50% { transform: translateX(-.35rem); } }
+@keyframes glow {
+  from { box-shadow: 0 0 0 .2rem rgba(255,255,255,.8), 0 0 3.4rem 1.4rem rgb(var(--brand-rgb) / .38), 0 1rem 2rem rgb(var(--brand-rgb) / .20); }
+  to   { box-shadow: 0 0 0 .2rem rgba(255,255,255,.8), 0 0 4.4rem 1.9rem rgb(var(--brand-rgb) / .55), 0 1rem 2rem rgb(var(--brand-rgb) / .20); }
+}
+@keyframes eq        { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+
+.a-float     { animation: floaty    3.4s ease-in-out infinite; }
+.a-bob       { animation: bob       3.4s ease-in-out infinite; }
+.a-wiggle    { animation: giftbob   2.6s ease-in-out infinite; }
+.a-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+.a-flame     { transform-box: fill-box; transform-origin: 50% 100%; animation: flame .35s ease-in-out infinite alternate; }   /* works on SVG shapes too */
+.a-nudge     { animation: nudge     1.6s ease-in-out infinite; }
+.a-glow      { animation: glow      3.2s ease-in-out infinite alternate; }
+
+/* ---------------------------------------------------------------------
+   2 · ONE-SHOT FEEDBACK  (add the class; remove it again from JS)
+   --------------------------------------------------------------------- */
+@keyframes pop    { 0% { transform: scale(.4); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes shake  { 20%,60% { transform: translateX(-.5rem); } 40%,80% { transform: translateX(.5rem); } }
+@keyframes solved { 40% { transform: scale(1.04); } }
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+.a-pop    { animation: pop    .4s var(--ease-spring); }
+.a-pop-lg { animation: pop    .7s var(--ease-spring); }          /* score orb */
+.a-shake  { animation: shake  .5s ease; }                        /* wrong answer / wrong PIN */
+.a-solved { animation: solved .8s var(--ease-spring); }          /* "puzzle complete" bump */
+
+/* ---------------------------------------------------------------------
+   3 · ENTRANCES
+   --------------------------------------------------------------------- */
+@keyframes pagein   { from { opacity: 0; transform: translateX(1.4rem);  filter: blur(.4rem); } }
+@keyframes pageback { from { opacity: 0; transform: translateX(-1.4rem); filter: blur(.4rem); } }
+@keyframes lineup   { to   { opacity: 1; transform: none; } }
+@keyframes optin    { from { opacity: 0; transform: translateY(.8rem); } }
+@keyframes qout     { to   { opacity: 0; transform: translateX(-1rem); filter: blur(.3rem); } }
+
+.a-pagein   { animation: pagein   .55s var(--ease-out); }        /* slide in from the right  */
+.a-pageback { animation: pageback .55s var(--ease-out); }        /* slide in from the left   */
+
+/* Staggered lines: wrap each line in <span class="line" style="--i:0|1|2…"> */
+.a-lines .line {
+  display: block; opacity: 0; transform: translateY(.5rem);
+  animation: lineup .6s var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * .13s + .15s);
+}
+/* Staggered children (quiz options etc.): give each child style="--i:n" */
+.a-stagger > * { animation: optin .5s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * .07s); }
+.a-out > *     { animation: qout .35s ease forwards; }           /* leaving content */
+
+/* ---------------------------------------------------------------------
+   4 · BACKGROUND — drifting aurora blobs (22 / 26 / 30 s, alternate)
+   --------------------------------------------------------------------- */
+@keyframes drift1 { to { transform: translate(14vw, -8vh)  scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-12vw, 12vh) scale(1.10); } }
+@keyframes drift3 { to { transform: translate(-16vw, -10vh) scale(1.20); } }
+.a1 { animation: drift1 22s ease-in-out infinite alternate; }
+.a2 { animation: drift2 26s ease-in-out infinite alternate; }
+.a3 { animation: drift3 30s ease-in-out infinite alternate; }
+
+/* ---------------------------------------------------------------------
+   5 · GLASS CARD — rotating light on the border
+   `--ang` is a registered <angle> property (see theme.css), so the
+   conic-gradient can be animated with a plain keyframe.
+   --------------------------------------------------------------------- */
+@keyframes spin { to { --ang: 360deg; } }
+/* (.card::after already uses it.)  Turn it off for one card:  .card.no-edge::after { animation: none } */
+.card.no-edge::after { animation: none; }
+
+/* ---------------------------------------------------------------------
+   6 · BUTTONS
+   --------------------------------------------------------------------- */
+.btn { transition: transform .25s var(--ease-spring), box-shadow .25s ease, filter .25s ease; }
+.btn::after {                                   /* diagonal shine that sweeps on hover */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 32%, rgba(255,255,255,.6) 50%, transparent 68%);
+  transform: translateX(-130%); transition: transform .8s ease;
+}
+.btn:hover::after  { transform: translateX(130%); }
+.btn:hover         { transform: translateY(-.15rem); }
+.btn:active        { transform: scale(.96); }
+.btn--ghost::after { display: none; }
+
+/* Click ripple — effects.js appends <span class="ripple"> inside the button */
+.ripple { position: absolute; z-index: -1; border-radius: 50%; background: rgba(255,255,255,.55); transform: scale(0); animation: ripple .65s ease-out forwards; pointer-events: none; }
+
+.orb-btn { transition: transform .15s var(--ease-spring), background .2s ease, box-shadow .2s ease; }
+.orb-btn:active, .orb-btn.pressed { transform: scale(.9); }
+.music-btn { transition: transform .25s var(--ease-spring); }
+.music-btn:hover  { transform: scale(1.08); }
+.music-btn:active { transform: scale(.92); }
+.orb-btn--round-cta:active { transform: scale(.88); }
+
+/* ---------------------------------------------------------------------
+   7 · SCREEN TRANSITIONS
+   Put each page in  <section class="screen">  and toggle .active.
+   Hidden  → faded, lowered, slightly small and blurred.
+   Active  → springs up and sharpens.   .melt → exits upward + blurs out.
+   --------------------------------------------------------------------- */
+.screen {
+  position: absolute; inset: 0; display: flex;
+  padding: 1rem 1rem 3.6rem; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(1.2rem) scale(.965); filter: blur(.7rem);
+  transition: opacity .5s ease, transform .5s ease, filter .5s ease, visibility 0s linear .5s;
+  scrollbar-width: none;
+}
+.screen::-webkit-scrollbar { display: none; }
+.screen > * { margin: auto; }
+.screen.active {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: none; filter: none;
+  transition: opacity .7s ease, transform .8s var(--ease-spring), filter .7s ease, visibility 0s;
+}
+.screen.melt { transform: translateY(-1rem) scale(1.04); filter: blur(1.1rem); }
+
+/* ---------------------------------------------------------------------
+   8 · POLAROID STACK  (swipe-able, driven by CSS variables)
+   Each card reads --tx --ty --rot --sc --op ; effects.js writes them
+   while dragging and when re-ordering the stack.
+   --------------------------------------------------------------------- */
+.polaroids { position: relative; width: min(21.3rem, 82vw); aspect-ratio: 21.3 / 27; perspective: 1200px; touch-action: pan-y; }
+.polaroids .polaroid {
+  position: absolute; inset: 0;
+  transform-origin: 50% 90%;
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+  opacity: var(--op, 1);
+  transition: transform .55s var(--ease-spring), opacity .4s ease;
+  cursor: grab; will-change: transform; touch-action: pan-y;
+}
+.polaroids .polaroid.dragging { transition: none; cursor: grabbing; }
+.polaroids .polaroid[data-pos="0"] { z-index: 3; }
+.polaroids .polaroid[data-pos="1"] { z-index: 2; }
+.polaroids .polaroid[data-pos="2"] { z-index: 1; }
+
+/* ---------------------------------------------------------------------
+   9 · COMPONENT STATES
+   --------------------------------------------------------------------- */
+/* PIN dots */
+.pin-dot { transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.pin-dot svg { transition: transform .35s var(--ease-spring); }
+.pin-dot.on { animation: pop .4s var(--ease-spring); }
+.pin-dot.on svg { transform: scale(1.1); }
+.pin.shake { animation: shake .5s ease; }
+
+/* Quiz options */
+.opt { transition: transform .2s var(--ease-spring), background .25s ease, box-shadow .25s ease, opacity .3s ease; }
+.opt:hover { transform: translateY(-.1rem); }
+.opt .tick { width: 1.4rem; height: 1.4rem; color: #36b37e; opacity: 0; transform: scale(.4); transition: all .3s var(--ease-spring); }
+.opt .tick svg { fill: none; width: 100%; height: 100%; }
+.opt.ok  .tick { opacity: 1; transform: none; }
+.opt.bad { animation: shake .45s ease; }
+.opt.bad .tick { color: #ef4464; opacity: 1; transform: none; }
+.opt.bad .tick svg { transform: rotate(45deg); }
+.options.locked .opt:not(.ok) { opacity: .45; pointer-events: none; }
+
+/* Progress dots */
+.progress i { transition: width .4s var(--ease-spring), background .3s ease; }
+
+/* Music button: 4 equalizer bars that dance while .is-playing is set */
+.is-playing .eq i { animation: eq 1s ease-in-out infinite; }
+.is-playing .eq i:nth-child(2) { animation-delay: -.3s;  animation-duration: .8s; }
+.is-playing .eq i:nth-child(3) { animation-delay: -.6s;  animation-duration: 1.2s; }
+.is-playing .eq i:nth-child(4) { animation-delay: -.15s; animation-duration: .9s; }
+
+/* Floating hearts (.fh) bob up and down */
+.fh { animation: bob 3.4s ease-in-out infinite; }
+
+/* ---------------------------------------------------------------------
+   10 · REDUCED MOTION — respect the visitor's OS setting
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .bg__aurora { display: none; }
+}
