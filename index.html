@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc9da">
+<title>For Sanandita</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@600;700;800&family=Pinyon+Script&family=Caveat:wght@600;700&family=Hind:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pink.css">
+</head>
+<body class="is-app">
+
+<div id="scene" aria-hidden="true"></div>
+<div id="sweep" aria-hidden="true"></div>
+
+<main id="app">
+
+  <!-- 1 · COUNTDOWN -->
+  <section class="screen" id="screen-countdown">
+    <div class="cd">
+      <p class="cd-kicker">A surprise for <b data-name></b></p>
+      <h1 class="blaze" id="cd-title">Something special is waiting for you</h1>
+      <div class="cd-grid" id="cd-grid">
+        <div class="cd-box"><div class="cd-num" data-u="d">00</div><small>Days</small></div>
+        <div class="cd-box"><div class="cd-num" data-u="h">00</div><small>Hours</small></div>
+        <div class="cd-box"><div class="cd-num" data-u="m">00</div><small>Minutes</small></div>
+        <div class="cd-box"><div class="cd-num" data-u="s">00</div><small>Seconds</small></div>
+      </div>
+      <p class="cd-sub" id="cd-sub">It opens at 12:00 midnight · 30 December</p>
+      <button class="btn btn--primary" id="cd-open" hidden>Open your surprise ✨</button>
+      <button class="btn btn--glass cd-install" id="install" hidden>📲 Add to home screen</button>
+    </div>
+    <i class="adm-hot" id="adm-hot" aria-hidden="true">✦</i>
+  </section>
+
+  <!-- 2 · PARALLEL WORLD -->
+  <section class="screen" id="screen-world"><div id="world-lines" class="world"></div></section>
+
+  <!-- 3 · VIDEO 1 -->
+  <section class="screen vscreen" id="screen-video1">
+    <video id="v1" playsinline preload="auto"></video>
+    <div class="vmiss" id="v1-miss" hidden><div class="card" style="--w:20rem;padding:1.6rem"><h3 class="h-title">Your dream video goes here</h3><p class="body-text">Put it in the media folder as <code>video1.mp4</code></p><button class="btn btn--primary" data-next style="margin-top:1rem">Continue</button></div></div>
+    <button class="btn btn--glass vskip" id="v1-skip" hidden>Skip ›</button>
+  </section>
+
+  <!-- 4 · TINY CREATURES -->
+  <section class="screen" id="screen-creatures">
+    <div class="stage-col">
+      <h2 class="script-md text-grad" id="cr-title"></h2>
+      <div class="cr-grid" id="cr-grid"></div>
+      <div class="fly" id="fly-cr"></div>
+      <button class="btn btn--primary" id="cr-next" hidden>Next ›</button>
+    </div>
+  </section>
+
+  <!-- 5 · PHOTO TREE -->
+  <section class="screen scrolly" id="screen-tree">
+    <div class="tree" id="tree">
+      <h2 class="script-md text-grad" id="tree-title"></h2>
+      <p class="pill-hint a-nudge" style="margin:.2rem auto 0">Scroll slowly ↓</p>
+      <svg id="tree-svg" aria-hidden="true"></svg>
+      <div id="leaves"></div>
+      <button class="btn btn--primary" id="tree-next">Next ›</button>
+    </div>
+  </section>
+
+  <!-- 6 · MEMORY VIDEOS -->
+  <section class="screen scrolly" id="screen-memories">
+    <div class="stage-col" style="width:100%">
+      <h2 class="script-md text-grad" id="mem-title"></h2>
+      <p class="sub sub--small">Tap a video to play</p>
+      <div class="mem-grid" id="mem-grid"></div>
+      <button class="btn btn--primary" data-next>Next ›</button>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="screen scrolly" id="screen-reasons">
+    <div class="stage-col" style="width:100%">
+      <h2 class="script-md text-grad" id="rs-title"></h2>
+      <p class="sub sub--small">Tap each card to turn it</p>
+      <div class="rs-grid" id="rs-grid"></div>
+      <button class="btn btn--primary" id="rs-next" hidden>Next ›</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="screen-quiz">
+    <div class="card qz" id="qz-card" style="--w:24rem;padding:1.5rem 1.2rem">
+      <p class="kicker" id="qz-n"></p>
+      <h2 class="h-title" id="qz-q" style="margin:.8rem 0 1rem"></h2>
+      <div class="options a-stagger" id="qz-opts"></div>
+      <p class="sub" id="qz-reply" style="min-height:2.4rem"></p>
+      <div id="qz-end" hidden><div class="orb orb--score a-pop-lg" style="margin:0 auto .6rem">3/3</div><p class="body-text" id="qz-end-t"></p><button class="btn btn--primary" id="qz-next" style="margin-top:1rem">Next ›</button></div>
+    </div>
+  </section>
+
+  <!-- WISH TREE -->
+  <section class="screen" id="screen-wish">
+    <div class="wishwrap">
+      <h2 class="script-md text-grad" id="wish-title"></h2>
+      <div class="wishtree" id="wishtree">
+        <svg class="br" viewBox="0 0 400 272" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-10 26C70 6 150 44 230 24S350 12 412 34" fill="none" stroke="#5a3340" stroke-width="7" stroke-linecap="round"/>
+          <path d="M-10 150C80 132 160 168 240 146S340 140 412 160" fill="none" stroke="#5a3340" stroke-width="6" stroke-linecap="round"/>
+          <g id="wt-blooms"></g>
+        </svg>
+      </div>
+      <div class="wishform"><input id="wish-in" maxlength="38" autocomplete="off"><button class="btn btn--primary" id="wish-hang">Hang it</button></div>
+      <p class="pill-hint" id="wish-hint"></p>
+      <div class="fin-btns"><a class="btn btn--soft" id="wish-wa" hidden target="_blank" rel="noopener">Send my wish to <span data-from></span></a><button class="btn btn--primary" id="wish-next" hidden>Next ›</button></div>
+    </div>
+  </section>
+
+  <!-- 7 · BLESSINGS -->
+  <section class="screen" id="screen-blessings">
+    <div class="stage-col">
+      <h2 class="script-md text-grad">Blessings for you</h2>
+      <div class="polaroids bl-stack" id="bl-stack"></div>
+      <p class="pill-hint a-nudge">Tap or swipe the card</p>
+      <button class="btn btn--primary" id="bl-next" hidden>Next ›</button>
+    </div>
+  </section>
+
+  <!-- 8 · BUTTERFLY GARDEN -->
+  <section class="screen" id="screen-garden">
+    <div class="garden" id="garden">
+      <h2 class="script-md text-grad" id="garden-title"></h2>
+      <div class="fly" id="fly-garden"></div>
+      <div class="flowers" id="flowers"></div>
+      <button class="btn btn--primary" id="garden-next" hidden>Next ›</button>
+    </div>
+  </section>
+
+  <!-- 9 · LETTER -->
+  <section class="screen" id="screen-letter">
+    <div class="stage-col">
+      <button class="env" id="env" aria-label="Open the letter"><i class="env-flap"></i><i class="env-body"></i><span class="env-seal">🌸</span></button>
+      <p class="pill-hint a-nudge" id="env-hint">Tap the envelope</p>
+      <div class="card letter" id="letter" hidden>
+        <h3 class="h-title" id="letter-title"></h3>
+        <div class="letter-lines" id="letter-lines"></div>
+        <p class="script letter-sign" id="letter-sign"></p>
+        <button class="btn btn--soft" id="voice" hidden>▶ Hear my voice</button>
+        <button class="btn btn--primary" id="letter-next" hidden>Next ›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · CAKE -->
+  <section class="screen" id="screen-cake">
+    <div class="stage-col">
+      <h2 class="script-md text-grad" id="cake-title"></h2>
+      <div class="cake" id="cake"></div>
+      <p class="pill-hint a-nudge" id="cake-hint">Tap each flame</p>
+      <button class="btn btn--primary" id="cake-next" hidden>Make a wish, then tap ›</button>
+    </div>
+  </section>
+
+  <!-- 11 · GATE -->
+  <section class="screen gate" id="screen-gate">
+    <div class="gate-behind"><span class="gate-lotus">🪷</span><div class="gate-rays"></div></div>
+    <div class="door door-l"><svg viewBox="0 0 100 200" aria-hidden="true"><use href="#peacock" width="200" height="200"/></svg></div>
+    <div class="door door-r"><svg viewBox="100 0 100 200" aria-hidden="true"><use href="#peacock" width="200" height="200"/></svg></div>
+    <button id="feather" aria-label="Touch the peacock feather to open the gate">
+      <svg viewBox="0 0 100 200" aria-hidden="true">
+        <path d="M50 198 Q46 130 50 70" stroke="#d9c27a" stroke-width="3" fill="none"/>
+        <path d="M50 150C5 120 0 40 50 4C100 40 95 120 50 150Z" fill="#17805c" opacity=".9"/>
+        <ellipse cx="50" cy="65" rx="29" ry="38" fill="#c9a43b"/><ellipse cx="50" cy="68" rx="21" ry="28" fill="#12a5a0"/><ellipse cx="50" cy="73" rx="13" ry="18" fill="#1b2a80"/>
+      </svg>
+    </button>
+    <p class="gate-text" id="gate-text">Radhe Radhe 🪷<small>Touch the feather</small></p>
+  </section>
+
+  <!-- 12 · VIDEO 2 -->
+  <section class="screen vscreen" id="screen-video2">
+    <video id="v2" playsinline preload="auto"></video>
+    <div class="vmiss" id="v2-miss" hidden><div class="card" style="--w:20rem;padding:1.6rem"><h3 class="h-title">Radha Krishna's wish goes here</h3><p class="body-text">Put it in the media folder as <code>video2.mp4</code></p><button class="btn btn--primary" data-next style="margin-top:1rem">Continue</button></div></div>
+    <button class="btn btn--glass vskip" id="v2-skip" hidden>Skip ›</button>
+  </section>
+
+  <!-- 13 · FINALE -->
+  <section class="screen" id="screen-finale">
+    <div class="stage-col fin">
+      <p class="kicker" data-name></p>
+      <h1 class="script-hero text-grad" id="fin1"></h1>
+      <p class="h-title h-title--dark" id="fin2"></p>
+      <p class="body-text" id="fin3"></p>
+      <div class="fin-row" id="fin-row"></div>
+      <div class="fin-btns">
+        <a class="btn btn--primary" id="wa" hidden target="_blank" rel="noopener">💬 Reply to <span data-from></span></a>
+        <button class="btn btn--glass" id="again">↺ Watch again</button>
+        <button class="btn btn--soft" id="to-tree">Photos</button>
+        <button class="btn btn--soft" id="to-mem">Videos</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- shared drawing: the golden peacock on the gate -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#e3b64b"/><stop offset="1" stop-color="#a87414"/></linearGradient>
+    <symbol id="peacock" viewBox="0 0 200 200">
+      <g id="pk-fan" stroke="url(#gold)" fill="none" stroke-width="2.2">
+        <g transform="translate(100 128)">
+          <path d="M0 0 L-82.7 -14.6"/><ellipse cx="-82.7" cy="-14.6" rx="12" ry="17" transform="rotate(-80 -82.7 -14.6)" fill="rgba(227,182,75,.25)"/><ellipse cx="-82.7" cy="-14.6" rx="6.5" ry="10" transform="rotate(-80 -82.7 -14.6)" stroke="url(#gold)"/><circle cx="-82.7" cy="-14.6" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L-72.7 -42.0"/><ellipse cx="-72.7" cy="-42.0" rx="12" ry="17" transform="rotate(-60 -72.7 -42.0)" fill="rgba(227,182,75,.25)"/><ellipse cx="-72.7" cy="-42.0" rx="6.5" ry="10" transform="rotate(-60 -72.7 -42.0)" stroke="url(#gold)"/><circle cx="-72.7" cy="-42.0" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L-54.0 -64.3"/><ellipse cx="-54.0" cy="-64.3" rx="12" ry="17" transform="rotate(-40 -54.0 -64.3)" fill="rgba(227,182,75,.25)"/><ellipse cx="-54.0" cy="-64.3" rx="6.5" ry="10" transform="rotate(-40 -54.0 -64.3)" stroke="url(#gold)"/><circle cx="-54.0" cy="-64.3" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L-28.7 -78.9"/><ellipse cx="-28.7" cy="-78.9" rx="12" ry="17" transform="rotate(-20 -28.7 -78.9)" fill="rgba(227,182,75,.25)"/><ellipse cx="-28.7" cy="-78.9" rx="6.5" ry="10" transform="rotate(-20 -28.7 -78.9)" stroke="url(#gold)"/><circle cx="-28.7" cy="-78.9" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L0.0 -84.0"/><ellipse cx="0.0" cy="-84.0" rx="12" ry="17" transform="rotate(0 0.0 -84.0)" fill="rgba(227,182,75,.25)"/><ellipse cx="0.0" cy="-84.0" rx="6.5" ry="10" transform="rotate(0 0.0 -84.0)" stroke="url(#gold)"/><circle cx="0.0" cy="-84.0" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L28.7 -78.9"/><ellipse cx="28.7" cy="-78.9" rx="12" ry="17" transform="rotate(20 28.7 -78.9)" fill="rgba(227,182,75,.25)"/><ellipse cx="28.7" cy="-78.9" rx="6.5" ry="10" transform="rotate(20 28.7 -78.9)" stroke="url(#gold)"/><circle cx="28.7" cy="-78.9" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L54.0 -64.3"/><ellipse cx="54.0" cy="-64.3" rx="12" ry="17" transform="rotate(40 54.0 -64.3)" fill="rgba(227,182,75,.25)"/><ellipse cx="54.0" cy="-64.3" rx="6.5" ry="10" transform="rotate(40 54.0 -64.3)" stroke="url(#gold)"/><circle cx="54.0" cy="-64.3" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L72.7 -42.0"/><ellipse cx="72.7" cy="-42.0" rx="12" ry="17" transform="rotate(60 72.7 -42.0)" fill="rgba(227,182,75,.25)"/><ellipse cx="72.7" cy="-42.0" rx="6.5" ry="10" transform="rotate(60 72.7 -42.0)" stroke="url(#gold)"/><circle cx="72.7" cy="-42.0" r="3" fill="url(#gold)" stroke="none"/><path d="M0 0 L82.7 -14.6"/><ellipse cx="82.7" cy="-14.6" rx="12" ry="17" transform="rotate(80 82.7 -14.6)" fill="rgba(227,182,75,.25)"/><ellipse cx="82.7" cy="-14.6" rx="6.5" ry="10" transform="rotate(80 82.7 -14.6)" stroke="url(#gold)"/><circle cx="82.7" cy="-14.6" r="3" fill="url(#gold)" stroke="none"/>
+        </g>
+      </g>
+      <path d="M100 196 C86 176 92 150 100 132 C108 150 114 176 100 196Z" fill="url(#gold)"/>
+      <circle cx="100" cy="124" r="9" fill="url(#gold)"/>
+      <path d="M100 116 q-3-10 0-16 q3 6 0 16" fill="url(#gold)"/><path d="M100 100 l-5-10 M100 100 l0-12 M100 100 l5-10" stroke="url(#gold)" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="veil" aria-hidden="true"></div>
+<div id="hunt-count" hidden></div>
+<button class="music-btn glass-pill is-playing" id="mute" aria-label="Sound on or off" hidden><span class="eq"><i></i><i></i><i></i><i></i></span></button>
+<div id="toast" role="status"></div>
+
+<div id="vmodal" hidden><video id="vm" controls playsinline></video><button class="btn btn--glass" id="vm-close">✕ Close</button></div>
+
+<div id="admin" hidden>
+  <div class="card adm-card">
+    <h3 class="h-title">Admin</h3>
+    <div id="adm-login"><input id="adm-code" type="password" placeholder="Admin code" autocomplete="off"><button class="btn btn--primary" id="adm-go">Unlock</button></div>
+    <div id="adm-panel" hidden>
+      <p class="sub sub--small" id="adm-status"></p>
+      <div class="adm-row"><button class="btn btn--soft" data-mode="auto">Auto</button><button class="btn btn--soft" data-mode="countdown">Always countdown</button><button class="btn btn--soft" data-mode="open">Open now</button></div>
+      <div class="adm-row"><button class="btn btn--soft" id="adm-test">Test: 20 second countdown</button></div>
+      <div class="adm-row"><select id="adm-page"></select><button class="btn btn--soft" id="adm-jump">Go to page</button></div>
+      <div class="adm-row"><button class="btn btn--ghost" id="adm-reset">Reset my overrides</button></div>
+    </div>
+    <button class="btn btn--ghost" id="adm-close">Close</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
